@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405" role="img" aria-labelledby="title desc">
+  <title id="title">HERALD crash loop recovery workflow</title>
+  <desc id="desc">An operator approves an investigation of a cartservice crash loop. HERALD checks the evidence and proposes a plan. The operator must approve that exact plan before HERALD can roll back the deployment and verify recovery.</desc>
+  <style>
+    text { font: 21px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #111; }
+    .heading { font-size: 30px; letter-spacing: -1px; }
+    .mono { font: 17px Menlo, Consolas, monospace; fill: #545454; }
+    .blue { fill: #0000ff; }
+  </style>
+  <rect width="720" height="405" fill="white"/>
+  <text x="32" y="48" class="heading">Crash loop recovery</text>
+  <text x="688" y="46" class="mono blue" text-anchor="end">DEMO / cartservice</text>
+  <path d="M32 72H688M32 321H688" stroke="#d8d8d8"/>
+  <path d="M32 155H688M32 231H688" stroke="#dedede" stroke-dasharray="3 4"/>
+  <g text-anchor="middle">
+    <text x="66" y="122">Alert</text>
+    <text x="294" y="122">Propose plan</text>
+    <text x="522" y="122">Roll back</text>
+    <text x="646" y="122">Verify</text>
+    <text x="180" y="272" class="blue">Approve</text>
+    <text x="180" y="296" class="blue">investigation</text>
+    <text x="408" y="272" class="blue">Approve</text>
+    <text x="408" y="296" class="blue">exact plan</text>
+  </g>
+  <path d="M66 155H123V231H237V155H351V231H465V155H646" stroke="#111" stroke-width="2" fill="none"/>
+  <path d="M109 187L123 201L137 187M223 199L237 185L251 199M337 187L351 201L365 187M451 199L465 185L479 199M577 141L591 155L577 169" fill="none" stroke="#111" stroke-width="2"/>
+  <g fill="#111">
+    <circle cx="66" cy="155" r="10"/>
+    <circle cx="294" cy="155" r="10"/>
+    <circle cx="522" cy="155" r="10"/>
+    <circle cx="646" cy="155" r="10"/>
+  </g>
+  <path d="M180 216L195 231L180 246L165 231ZM408 216L423 231L408 246L393 231Z" fill="#0000ff"/>
+  <circle cx="44" cy="363" r="8" fill="#111"/>
+  <text x="68" y="369" class="mono">SYSTEM STEP</text>
+  <path d="M304 352L315 363L304 374L293 363Z" fill="#0000ff"/>
+  <text x="328" y="369" class="mono blue">OPERATOR APPROVAL</text>
+</svg>

@@ -1,40 +1,67 @@
+@media screen and (max-width: 1000px) {
+    :root { --gutter: clamp(1.25rem, 3.5vw, 2.25rem); }
+    .profile { gap: 1.6rem; }
+    .education { font-size: .85rem; }
+    .jump-links { gap: 0 1.25rem; }
+    .project-detail-grid { grid-template-columns: 1fr 1.1fr; }
+    .drawing-label { gap: .75rem; font-size: .675rem; }
+    .is-drawing .readout { gap: .85rem; }
+}
+
 @media screen and (max-width: 767px) {
-    .site-footer {
-        min-height: 3.65rem;
-    }
-
-    .footer-ascii-wrap {
-        height: 3.05rem;
-        min-width: 2.95rem;
-        max-width: 18vw;
-    }
-
-    .footer-ascii-gif {
-        height: 2.9rem;
-    }
-
-    .footer-contact {
-        gap: 0.45rem;
-        font-size: 0.62rem;
-    }
-
-    .index-row-link span + span {
-        margin-top: 0.15rem;
-    }
-
-    .project-detail-grid {
-        display: block;
-        padding: 0.25rem 1rem 1.5rem;
-    }
-
-    .project-detail-grid p,
-    .project-detail-meta,
-    .project-links {
-        margin-top: 1rem;
-    }
-
-    .project-links {
-        align-items: flex-start;
-        text-align: left;
-    }
+    :root { --footer-height: 3.65rem; --project-inset: .6rem; --profile-top: 1.5rem; }
+    .intro { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .profile { border: 0; padding-bottom: .75rem; gap: 1.35rem; }
+    h1 { font-size: clamp(3.6rem, 14vw, 4.75rem); }
+    .bio { font-size: 1.08rem; margin-top: 1.1rem; max-width: 47ch; }
+    .section-label { font-size: .68rem; }
+    .experience dl { gap: .72rem; margin-block: .75rem 1rem; }
+    .experience dt { font-size: 1.025rem; }
+    .experience dd { margin-top: .1rem; font-size: .875rem; }
+    .education { font-size: .83rem; padding-top: .65rem; }
+    .education span { margin-inline: 0; }
+    .jump-links { font-size: clamp(.62rem, 2.9vw, .73rem); gap: 0 1rem; letter-spacing: .025em; }
+    .drawing { --inset: .8rem; height: clamp(11rem, 24svh, 15rem); border-top: 1px solid var(--line); }
+    .drawing-label { right: calc(var(--inset) + 1.5rem); gap: .65rem; font-size: .64rem; }
+    .is-drawing .readout { gap: .55rem; }
+    .index { padding-top: 2.7rem; scroll-margin-top: -.8rem; }
+    .index h2 { font-size: .8rem; margin: 0 0 1.15rem; }
+    .project-index-header { display: none; }
+    .project-panel:first-of-type { border-top: 1px solid #999; }
+    .project-row { grid-template-columns: 1fr auto; padding-block: .3rem 1.35rem; }
+    .project-status, .project-demo { grid-area: 1 / 2; }
+    .project-number { line-height: 2.75rem; }
+    .project-toggle, .project-stack { grid-column: 1 / -1; }
+    .project-stack { font-size: .71rem; margin-top: .875rem; }
+    .project-summary { font-size: .94rem; }
+    .project-detail-grid { display: flex; flex-direction: column; gap: .9rem; padding: 1.2rem var(--project-inset) 1.5rem; }
+    .project-copy { align-self: stretch; margin-left: var(--column-gap); max-width: none; }
+    .project-links { margin-top: .6rem; gap: 0 1.2rem; }
+    .project-note { margin-top: .5rem; }
+    .project-note summary { padding-top: .9rem; }
+    .preview span { font-size: .68rem; }
+    .preview-toolbar { padding: .4rem .7rem; font-size: .67rem; }
+    .site-footer { gap: .5rem; }
+    .footer-ascii-gif { height: 2.75rem; }
+    .footer-contact { gap: clamp(.65rem, 3vw, 1.25rem); font-size: clamp(.64rem, 2.85vw, .75rem); letter-spacing: .02em; }
+    .location { min-width: 4.4rem; }
+    .location span { font-size: 0; }
+    .location span::before { content: "NYC"; font-size: .72rem; }
+}
+@media screen and (max-width: 500px) {
+    .location { min-width: 2.75rem; }
+    .location svg { min-width: 3rem; }
+    .footer-contact { gap: 2.8vw; }
+    #copy-email { width: 1.5rem; }
+}
+@media screen and (max-width: 380px) {
+    .site-footer { gap: .25rem; }
+    .footer-contact { gap: 2.15vw; }
+    .location svg { min-width: 0; }
+    .project-stack { font-size: .665rem; }
+    .is-drawing .ink { display: none; }
+}
+@media screen and (max-width: 350px) {
+    .site-footer { padding-inline: .5rem; }
+    .footer-ascii-gif { height: 2.25rem; }
 }

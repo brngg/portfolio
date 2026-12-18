@@ -4,225 +4,312 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brandon Cheng // Software Engineer</title>
-    <link rel="icon" href="data:,">
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: "#0000FF",
-                        dark: "#111111",
-                        mute: "#888888",
-                        line: "#E5E5E5",
-                        surface: "#F9F9F9",
-                        bg: "#FFFFFF"
-                    },
-                    fontFamily: {
-                        sans: ["-apple-system", "BlinkMacSystemFont", "\"Helvetica Neue\"", "Helvetica", "Arial", "sans-serif"],
-                        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "\"Courier New\"", "monospace"]
-                    }
-                }
-            }
-        };
-    </script>
+    <meta name="description" content="Brandon Cheng’s software projects and engineering notes on market data, search and infrastructure.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='blue'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/mediaqueries.css">
     <script defer src="js/app.js"></script>
+    <script type="module" src="motion/index.js"></script>
 </head>
-<body class="bg-bg text-dark font-sans overflow-x-hidden selection:bg-brand selection:text-white pb-24">
+<body>
     <div id="cursor" aria-hidden="true"></div>
-
     <main>
-        <section class="grid grid-cols-1 md:grid-cols-2 min-h-screen border-b border-line">
-            <div class="p-8 md:p-16 flex flex-col justify-center border-r border-line bg-white relative">
-                <div class="mb-16 md:mb-24 relative z-10">
-                    <h1 class="text-[clamp(2rem,5vw,4rem)] font-normal tracking-tight leading-[1.1] max-w-[20ch]">
-                        <div class="flex items-center mb-4">
-                            <span class="inline-block w-8 h-8 bg-brand mr-4"></span>
-                            <span class="ascii-avatar font-mono text-brand text-3xl md:text-4xl tracking-widest" aria-label="Animated ASCII avatar"></span>
-                        </div>
-                        Brandon<br>Cheng
-                    </h1>
-                    <div class="text-[clamp(1.2rem,2vw,1.8rem)] font-normal text-dark max-w-[35ch] mt-12 leading-relaxed">
-                        Aspiring software engineer based in New York with a Computer Science background and an interest in systems, data, and building simple, practical software.
-                        <br><br>
-                        <span class="block font-mono text-[0.85rem] uppercase tracking-wider text-mute leading-normal mb-3">Education</span>
-                        CUNY Queens College, Queens NY<br>
-                        Bachelor of Arts in Computer Science<br>
-                        Aug 2020 - Jan 2025
-                    </div>
+        <div class="avatar-offset" aria-hidden="true"></div>
+        <div class="avatar-bar">
+            <a class="ascii-avatar" href="#profile" aria-label="Return to profile" title="Back to top" data-face="[o_O]"></a>
+        </div>
+        <section class="intro" id="profile" aria-labelledby="name">
+            <div class="profile">
+                <div class="identity">
+                    <span class="section-label"><span>01</span> Profile</span>
                 </div>
+                <div>
+                    <h1 id="name">Brandon<br>Cheng</h1>
+                    <p class="bio">Software engineer from New York City. I build backend systems for real-time data, search and infrastructure.</p>
+                </div>
+                <div class="experience">
+                    <h2 class="section-label"><span>02</span> Experience</h2>
+                    <dl>
+                        <div>
+                            <dt>Amazon Web Services</dt>
+                            <dd><span class="incoming">Incoming</span> Software Development Engineer</dd>
+                        </div>
+                        <div>
+                            <dt>Omnicom</dt>
+                            <dd>Platform Operations Associate</dd>
+                        </div>
+                    </dl>
+                    <p class="education">Queens College, CUNY <span>·</span> B.A. Computer Science <span>·</span> 2025</p>
+                </div>
+                <nav class="jump-links" aria-label="On this page">
+                    <a class="view-projects" href="#projects">View projects <span aria-hidden="true">↓</span></a>
+                </nav>
             </div>
-
-            <div class="relative bg-dots overflow-hidden flex items-center justify-center min-h-[50vh] md:min-h-0 bg-white">
-                <canvas id="pixel-matrix" aria-label="Interactive pixel drawing canvas" class="w-full h-full absolute inset-0 z-10"></canvas>
-
-                <div class="absolute bottom-8 right-8 text-right pointer-events-none z-20 font-mono text-[0.75rem] uppercase tracking-wider text-dark bg-white/80 p-2 backdrop-blur-sm border border-line">
-                    [ ∿ INTERACTIVE_SPACE ]<br>
-                    HOVER TO INTERACT<br>
-                    COLOR SPACE: <span class="text-brand font-bold">#0000FF</span>
+            <div class="drawing">
+                <canvas id="pixel-matrix" aria-label="Interactive pixel drawing canvas"></canvas>
+                <div class="registration" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <div class="drawing-label" aria-hidden="true">
+                    <span class="readout"><span data-coordinates></span><span data-pixels></span></span>
+                    <span class="hover-hint">Hover to draw</span>
+                    <span class="touch-hint">Touch to draw</span>
+                    <span class="ink">#0000FF</span>
                 </div>
             </div>
         </section>
 
-        <section class="p-8 md:p-16" id="projects" aria-labelledby="project-index-title">
-            <h2 id="project-index-title" class="sr-only">Project index</h2>
-            <div class="project-index-header hidden md:grid pb-4 border-b border-mute mb-4 font-mono text-[0.75rem] uppercase tracking-wider text-mute">
-                <span>UID</span>
-                <span>NOMENCLATURE</span>
-                <span>FUNCTION</span>
-                <span class="text-right">TIMESTAMP</span>
+        <section id="projects" class="index" aria-labelledby="projects-title">
+            <h2 id="projects-title" class="section-label"><span>03</span> Selected work</h2>
+            <div class="project-index-header" aria-hidden="true">
+                <span>#</span><span>Project</span><span>Stack</span><span>Status</span>
             </div>
 
-            <article class="project-panel border-b border-line">
-                <button type="button" class="index-row-link project-toggle group w-full text-left block md:grid md:grid-cols-[1fr_3fr_2fr_1fr] py-4 md:py-6 hover:bg-brand hover:border-brand hover:text-white transition-none items-baseline px-4 md:px-0 gap-2 md:gap-0" aria-expanded="false" aria-controls="project-edgarq" data-project-toggle>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">● 001</span>
-                    <span class="text-xl md:text-2xl font-medium tracking-tight block md:inline">EdgarQ <span class="project-arrow">▾</span></span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">[ Java / React / Postgres ]</span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:text-right">LIVE</span>
-                </button>
+            <article class="project-panel" id="edgarq">
+                <div class="project-row">
+                    <span class="project-number" aria-hidden="true">001</span>
+                    <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-edgarq" data-project-toggle>
+                        <span>EdgarQ&nbsp;<span class="project-arrow" aria-hidden="true">▾</span></span>
+                        <span class="project-summary">Ask a question about an SEC filing and jump to the source.</span>
+                    </button>
+                    <span class="project-stack">Java / Spring Boot / Postgres</span>
+                    <a class="project-demo" href="https://edgarqdemo.app/" rel="noreferrer" target="_blank" aria-label="Live demo for EdgarQ">Live demo <span aria-hidden="true">↗</span></a>
+                </div>
                 <div class="project-detail-panel" id="project-edgarq" hidden>
-                    <div class="project-detail-grid">
-                        <p class="project-description-reveal">
-                            A full-stack SEC filing evidence engine for asking questions over company filings and receiving source-backed answers. It combines structured XBRL facts, filing sections, tables, hybrid retrieval, adequacy checks, and citation traces so financial research answers remain inspectable.
-                        </p>
-                        <div class="project-detail-meta">
-                            SEC EDGAR / EVIDENCE RAG / SPRING BOOT / QDRANT
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/brngg/edgarq" rel="noreferrer" target="_blank">GitHub</a>
-                            <a href="https://edgarqdemo.app/" rel="noreferrer" target="_blank">Live Demo</a>
+                    <div class="project-detail-inner">
+                        <div class="project-detail-grid">
+                            <div class="project-copy">
+                                <p class="project-description-reveal">EdgarQ searches financial facts, tables and filing text, then checks whether the evidence supports an answer. The demo covers 388 filings from 10 companies.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/brngg/edgarq" rel="noreferrer" target="_blank">GitHub ↗</a>
+                                </div>
+                                <details class="project-note" id="note-revenue">
+                                    <summary><span>Engineering note</span>When a revenue figure answers the wrong question</summary>
+                                    <div class="note-inner">
+                                        <div class="note-body">
+                                            <p>“How much revenue did Meta report?” and “Where does Meta’s revenue come from?” share most of their keywords. They need different evidence.</p>
+                                            <p>For a numerical lookup, EdgarQ looks for a financial metric or table entry. For a question about the business, I check whether a filing actually describes how the company earns money. A table of accurate figures can still fail that check. Keeping the rule explicit gives me a specific failure to test when I change retrieval.</p>
+                                            <a href="https://github.com/brngg/edgarq/blob/main/backend/api-service/src/main/java/com/edgarq/api/rag/DefaultEvidenceAdequacyVerifier.java#L110-L170" rel="noreferrer" target="_blank">See the evidence checks ↗</a>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                            <figure>
+                                <a class="preview" href="assets/previews/edgarq.webp" aria-label="Enlarge EdgarQ preview" aria-haspopup="dialog">
+                                    <img width="1440" height="900" loading="lazy" src="assets/previews/edgarq.webp" alt="EdgarQ highlights advertising as Meta’s main revenue source alongside excerpts from its 10-K filings.">
+                                    <span aria-hidden="true">Expand ↗</span>
+                                </a>
+                                <figcaption>Meta’s revenue sources, traced to the filing.</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <article class="project-panel border-b border-line">
-                <button type="button" class="index-row-link project-toggle group w-full text-left block md:grid md:grid-cols-[1fr_3fr_2fr_1fr] py-4 md:py-6 hover:bg-brand hover:border-brand hover:text-white transition-none items-baseline px-4 md:px-0 gap-2 md:gap-0" aria-expanded="false" aria-controls="project-orderbook" data-project-toggle>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">● 002</span>
-                    <span class="text-xl md:text-2xl font-medium tracking-tight block md:inline">Order Book Market Data Simulator <span class="project-arrow">▾</span></span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">[ C++ / gRPC / TypeScript ]</span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:text-right">LIVE</span>
-                </button>
+            <article class="project-panel" id="orderbook">
+                <div class="project-row">
+                    <span class="project-number" aria-hidden="true">002</span>
+                    <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-orderbook" data-project-toggle>
+                        <span>Order Book Market Data Simulator&nbsp;<span class="project-arrow" aria-hidden="true">▾</span></span>
+                        <span class="project-summary">Watch simulated trades change the depth of an order book.</span>
+                    </button>
+                    <span class="project-stack">C++ / gRPC / TypeScript</span>
+                    <a class="project-demo" href="https://orderbook-market-data-simulator.onrender.com/orderbook_heatmap.html" rel="noreferrer" target="_blank" aria-label="Live demo for Order Book Market Data Simulator">Live demo <span aria-hidden="true">↗</span></a>
+                </div>
                 <div class="project-detail-panel" id="project-orderbook" hidden>
-                    <div class="project-detail-grid">
-                        <p class="project-description-reveal">
-                            A from-scratch C++ price-time-priority matching engine with limit, market, IOC, FOK, and cancel support. It publishes snapshot and incremental market data through gRPC/SSE and includes a TypeScript heatmap preview plus benchmarked low-latency workloads.
-                        </p>
-                        <div class="project-detail-meta">
-                            MATCHING ENGINE / MARKET DATA / SSE / BENCHMARKS
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/brngg/orderbook-market-data-simulator" rel="noreferrer" target="_blank">GitHub</a>
-                            <a href="https://orderbook-market-data-simulator.onrender.com/orderbook_heatmap.html" rel="noreferrer" target="_blank">Live Demo</a>
+                    <div class="project-detail-inner">
+                        <div class="project-detail-grid">
+                            <div class="project-copy">
+                                <p class="project-description-reveal">I built a matching engine that fills orders by price, then by arrival time. It keeps prices in integer ticks and reuses memory for resting orders. The heatmap follows each change as the engine streams updates to the browser.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/brngg/orderbook-market-data-simulator" rel="noreferrer" target="_blank">GitHub ↗</a>
+                                </div>
+                                <details class="project-note" id="note-fill-or-kill">
+                                    <summary><span>Engineering note</span>Why I check the order book twice</summary>
+                                    <div class="note-inner">
+                                        <div class="note-body">
+                                            <p>A buyer wants five units at a maximum price of 100. Three are available at 100 and another eight at 102. A fill-or-kill order has to execute in full immediately or leave the book untouched.</p>
+                                            <p>I check the total quantity at each eligible price before matching a single order. Here the check stops at 102, so all three units at 100 stay in place. Successful orders can visit the same price levels twice. That extra pass saves me from having to undo partial trades and reconstruct the original queue.</p>
+                                            <a href="https://github.com/brngg/orderbook-market-data-simulator/blob/main/src/order_book.cpp#L360-L398" rel="noreferrer" target="_blank">See the matching logic ↗</a>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                            <figure>
+                                <a class="preview" href="assets/previews/orderbook.mp4" aria-label="Play Order Book Market Data Simulator preview" aria-haspopup="dialog">
+                                    <img width="960" height="540" loading="lazy" src="assets/previews/orderbook.webp" alt="Simulated AAPL order book with red asks, blue bids and yellow trades beside the trade tape.">
+                                    <span aria-hidden="true">▶ Play</span>
+                                </a>
+                                <figcaption>Six seconds of simulated AAPL trading.</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <article class="project-panel border-b border-line">
-                <button type="button" class="index-row-link project-toggle group w-full text-left block md:grid md:grid-cols-[1fr_3fr_2fr_1fr] py-4 md:py-6 hover:bg-brand hover:border-brand hover:text-white transition-none items-baseline px-4 md:px-0 gap-2 md:gap-0" aria-expanded="false" aria-controls="project-livestream" data-project-toggle>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">● 003</span>
-                    <span class="text-xl md:text-2xl font-medium tracking-tight block md:inline">Live Stream Sentiment Monitor <span class="project-arrow">▾</span></span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">[ Go / TypeScript / Python ]</span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:text-right">ACTIVE</span>
-                </button>
+            <article class="project-panel" id="livestream">
+                <div class="project-row">
+                    <span class="project-number" aria-hidden="true">003</span>
+                    <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-livestream" data-project-toggle>
+                        <span>Live Stream Sentiment Monitor&nbsp;<span class="project-arrow" aria-hidden="true">▾</span></span>
+                        <span class="project-summary">Line up a burst of chat activity with what the streamer said.</span>
+                    </button>
+                    <span class="project-stack">Go / TypeScript / Python</span>
+                    <span class="project-status">Active</span>
+                </div>
                 <div class="project-detail-panel" id="project-livestream" hidden>
-                    <div class="project-detail-grid">
-                        <p class="project-description-reveal">
-                            A full-stack live analysis system that tracks audience sentiment in chat, aligns it with live speech transcripts, and saves replayable evidence for review. It emphasizes inspectable signal windows with timing, transcript context, chat samples, proof metrics, and replay/evaluation hooks.
-                        </p>
-                        <div class="project-detail-meta">
-                            TWITCH INGESTION / ASR / SENTIMENT / REPLAY EVIDENCE
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/brngg/livestream-sentiment-monitor" rel="noreferrer" target="_blank">GitHub</a>
-                            <a href="https://github.com/brngg/livestream-sentiment-monitor/blob/main/docs/demo.md" rel="noreferrer" target="_blank">Demo Notes</a>
+                    <div class="project-detail-inner">
+                        <div class="project-detail-grid">
+                            <div class="project-copy">
+                                <p class="project-description-reveal">Live transcripts often arrive late. I match speech and chat by the time each event happened, then keep the original messages and transcript for replay. Reviewing both helps distinguish a genuine audience reaction from a coincidental spike.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/brngg/livestream-sentiment-monitor" rel="noreferrer" target="_blank">GitHub ↗</a>
+                                    <a href="https://github.com/brngg/livestream-sentiment-monitor/blob/main/docs/demo.md" rel="noreferrer" target="_blank">Demo notes ↗</a>
+                                </div>
+                                <details class="project-note" id="note-chat">
+                                    <summary><span>Engineering note</span>Which words was chat reacting to?</summary>
+                                    <div class="note-inner">
+                                        <div class="note-body">
+                                            <p>Chat messages can arrive while the speech recognizer is still transcribing an earlier sentence. Pairing the latest results would put those messages beside the wrong words.</p>
+                                            <p>I match each transcript window to the unused chat window from the same stream with the most overlap. With the default 30-second window, the two need at least 15 seconds in common. That keeps a single burst of messages from showing up beside several passages. It can also miss a delayed reaction, so I keep the timestamps and sample messages for review.</p>
+                                            <a href="https://github.com/brngg/livestream-sentiment-monitor/blob/main/services/chat-ingestor-go/internal/analysis/alignment.go#L57-L103" rel="noreferrer" target="_blank">See the alignment logic ↗</a>
+                                        </div>
+                                    </div>
+                                </details>
+                            </div>
+                            <figure>
+                                <a class="preview" href="assets/previews/livestream.svg" aria-label="Enlarge Live Stream Sentiment Monitor preview" aria-haspopup="dialog">
+                                    <img width="720" height="405" loading="lazy" src="assets/previews/livestream.svg" alt="During a 30-second test replay, 18 of 42 messages arrive between 8 and 13 seconds, peaking at 12 seconds.">
+                                    <span aria-hidden="true">Expand ↗</span>
+                                </a>
+                                <figcaption>A 30-second sample from the replay tests.</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <article class="project-panel border-b border-line">
-                <button type="button" class="index-row-link project-toggle group w-full text-left block md:grid md:grid-cols-[1fr_3fr_2fr_1fr] py-4 md:py-6 hover:bg-brand hover:border-brand hover:text-white transition-none items-baseline px-4 md:px-0 gap-2 md:gap-0" aria-expanded="false" aria-controls="project-herald" data-project-toggle>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">● 004</span>
-                    <span class="text-xl md:text-2xl font-medium tracking-tight block md:inline">Herald Remediation Agent <span class="project-arrow">▾</span></span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">[ Python / Kubernetes ]</span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:text-right">ACTIVE</span>
-                </button>
+            <article class="project-panel" id="herald">
+                <div class="project-row">
+                    <span class="project-number" aria-hidden="true">004</span>
+                    <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-herald" data-project-toggle>
+                        <span>Herald Remediation Agent&nbsp;<span class="project-arrow" aria-hidden="true">▾</span></span>
+                        <span class="project-summary">Investigate Kubernetes incidents and review a recovery plan.</span>
+                    </button>
+                    <span class="project-stack">Python / Kubernetes / LangGraph</span>
+                    <span class="project-status">Active</span>
+                </div>
                 <div class="project-detail-panel" id="project-herald" hidden>
-                    <div class="project-detail-grid">
-                        <p class="project-description-reveal">
-                            Human-Evaluated Remediation Agent with Logged Decisions: an infrastructure operations platform where AI detects incidents, diagnoses failures, and recommends bounded remediations while a human operator keeps final approval authority.
-                        </p>
-                        <div class="project-detail-meta">
-                            INCIDENT RESPONSE / LANGGRAPH / TEMPORAL / PROMETHEUS
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/brngg/herald" rel="noreferrer" target="_blank">GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-panel border-b border-line">
-                <button type="button" class="index-row-link project-toggle group w-full text-left block md:grid md:grid-cols-[1fr_3fr_2fr_1fr] py-4 md:py-6 hover:bg-brand hover:border-brand hover:text-white transition-none items-baseline px-4 md:px-0 gap-2 md:gap-0" aria-expanded="false" aria-controls="project-content" data-project-toggle>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">● 005</span>
-                    <span class="text-xl md:text-2xl font-medium tracking-tight block md:inline">Content Tracker Application <span class="project-arrow">▾</span></span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">[ MERN / JWT / Jest ]</span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:text-right">ARCHIVE</span>
-                </button>
-                <div class="project-detail-panel" id="project-content" hidden>
-                    <div class="project-detail-grid">
-                        <p class="project-description-reveal">
-                            A full-stack MERN application with secure authentication, tagging, and content aggregation workflows for influencer recommendations. The API uses JWT and bcrypt-based auth with tested endpoints for reliability.
-                        </p>
-                        <div class="project-detail-meta">
-                            AUTH / TAGGING / EXPRESS API / REGRESSION TESTS
-                        </div>
-                        <div class="project-links">
-                            <a href="mailto:brandon.cxw@gmail.com?subject=Content%20Tracker%20Application">Request Details</a>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <article class="project-panel border-b border-line">
-                <button type="button" class="index-row-link project-toggle group w-full text-left block md:grid md:grid-cols-[1fr_3fr_2fr_1fr] py-4 md:py-6 hover:bg-brand hover:border-brand hover:text-white transition-none items-baseline px-4 md:px-0 gap-2 md:gap-0" aria-expanded="false" aria-controls="project-sentiment" data-project-toggle>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">○ 006</span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:inline">[ ARCHIVED -- ]</span>
-                    <span class="text-xl md:text-2xl font-medium tracking-tight block md:inline line-through mute-text text-mute">Market Sentiment Analysis Platform <span class="project-arrow">▾</span></span>
-                    <span class="font-mono text-[0.85rem] mute-text text-mute block md:text-right">2024</span>
-                </button>
-                <div class="project-detail-panel" id="project-sentiment" hidden>
-                    <div class="project-detail-grid">
-                        <p class="project-description-reveal">
-                            Backend system that retrieves stock data from the Alpaca API and uses a Python Flask microservice with FinBERT to score financial headlines by ticker for sentiment-aware workflows.
-                        </p>
-                        <div class="project-detail-meta">
-                            SPRING BOOT / FLASK / FINBERT / ALPACA API
-                        </div>
-                        <div class="project-links">
-                            <a href="mailto:brandon.cxw@gmail.com?subject=Market%20Sentiment%20Analysis%20Platform">Request Details</a>
+                    <div class="project-detail-inner">
+                        <div class="project-detail-grid">
+                            <div class="project-copy">
+                                <p class="project-description-reveal">Herald collects cluster events and Prometheus metrics after an operator approves an investigation. The operator reviews the exact recovery plan before anything changes. After execution, Herald checks whether the service recovered and records the result.</p>
+                                <div class="project-links">
+                                    <a href="https://github.com/brngg/herald" rel="noreferrer" target="_blank">GitHub ↗</a>
+                                </div>
+                            </div>
+                            <figure>
+                                <a class="preview" href="assets/previews/herald.svg" aria-label="Enlarge Herald Remediation Agent preview" aria-haspopup="dialog">
+                                    <img width="720" height="405" loading="lazy" src="assets/previews/herald.svg" alt="An operator approves investigation of a crash loop, then approves a specific rollback before Herald verifies recovery.">
+                                    <span aria-hidden="true">Expand ↗</span>
+                                </a>
+                                <figcaption>Recovery workflow for a cart service in a crash loop.</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </div>
             </article>
         </section>
+
+        <section id="archive" class="index" aria-labelledby="archive-title">
+            <h2 id="archive-title" class="section-label"><span>04</span> Archive</h2>
+            <div class="project-index-header" aria-hidden="true">
+                <span>#</span><span>Project</span><span>Stack</span><span>Status</span>
+            </div>
+
+            <article class="project-panel" id="content">
+                <div class="project-row">
+                    <span class="project-number" aria-hidden="true">005</span>
+                    <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-content" data-project-toggle>
+                        <span>Content Tracker Application&nbsp;<span class="project-arrow" aria-hidden="true">▾</span></span>
+                        <span class="project-summary">Organize recommendations from creators using searchable tags.</span>
+                    </button>
+                    <span class="project-stack">MERN / JWT / Jest</span>
+                    <span class="project-status">Archive</span>
+                </div>
+                <div class="project-detail-panel" id="project-content" hidden>
+                    <div class="project-detail-inner">
+                        <div class="project-detail-grid">
+                            <div class="project-copy">
+                                <p class="project-description-reveal">A collection tool for saving recommendations from creators. The Express API handles sign-in, tagging and retrieval. I used Jest to test authentication and the main collection workflows.</p>
+                                <div class="project-links">
+                                    <a href="mailto:brandon.cxw@gmail.com?subject=Content%20Tracker%20Application">Request details ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-panel" id="sentiment">
+                <div class="project-row">
+                    <span class="project-number" aria-hidden="true">006</span>
+                    <button type="button" class="project-toggle" aria-expanded="false" aria-controls="project-sentiment" data-project-toggle>
+                        <span>Market Sentiment Analysis Platform&nbsp;<span class="project-arrow" aria-hidden="true">▾</span></span>
+                        <span class="project-summary">Pair financial headlines with market data by stock ticker.</span>
+                    </button>
+                    <span class="project-stack">Spring Boot / Flask / FinBERT</span>
+                    <span class="project-status">Archive · 2024</span>
+                </div>
+                <div class="project-detail-panel" id="project-sentiment" hidden>
+                    <div class="project-detail-inner">
+                        <div class="project-detail-grid">
+                            <div class="project-copy">
+                                <p class="project-description-reveal">A Spring Boot service retrieves market data from Alpaca. A separate Python service uses FinBERT to score the sentiment of headlines associated with each stock ticker.</p>
+                                <div class="project-links">
+                                    <a href="mailto:brandon.cxw@gmail.com?subject=Market%20Sentiment%20Analysis%20Platform">Request details ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <div class="back"><a href="#profile">Back to top ↑</a></div>
     </main>
 
-    <div class="site-footer fixed bottom-0 left-0 w-full px-4 py-2 bg-white/95 backdrop-blur border-t border-line flex justify-between z-[100] font-mono text-[0.7rem] uppercase text-mute">
-        <div class="footer-ascii-wrap">
-            <img class="footer-ascii-gif" src="assets/ascii/ascii-1003-cropped.gif" alt="" aria-hidden="true">
-            <span class="sr-only">Based in: New York, NY</span>
+    <footer class="site-footer">
+        <div class="footer-identity" aria-hidden="true">
+            <img class="footer-ascii-gif" src="assets/ascii/ascii-1003-cropped.gif" alt="">
         </div>
-        <nav class="footer-contact ml-auto md:ml-0" aria-label="Contact links">
-            <a href="mailto:brandon.cxw@gmail.com">Email</a>
+        <button class="location" type="button" aria-label="New York City skyline" aria-pressed="false">
+            <span>New York City</span>
+            <svg viewBox="0 0 132 36" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
+                <path d="M0 35V27H5V19H8V21H10V26H13V15H15V12H17V6H18V12H20V15H22V25H25V20H28V11H29V8H30V1H31V8H32V11H33V22H35V26H38V18H42V28H46V23H49V26H51V19H54V11H56V5H57V11H59V19H60V28H62V15H67V24H70V22H72V17H74V14H76V10H77V14H79V17H81V27H84V20H88V24H91V30H95V27H99V35Z"/>
+                <path d="M99 30H132V32H99ZM104 34V20H106V34ZM124 34V20H126V34Z"/>
+                <path d="M96 29L105 21Q115 34 125 21L132 28" fill="none" stroke="currentColor"/>
+                <path d="M15 18H17V20H15ZM15 22H17V24H15ZM30 15H31V25H30ZM55 21H57V23H55ZM55 25H57V27H55ZM64 18H65V25H64ZM75 19H76V25H75Z" fill="white"/>
+            </svg>
+        </button>
+        <nav class="footer-contact" aria-label="Contact links">
+            <div class="contact-email">
+                <a href="mailto:brandon.cxw@gmail.com">Email</a>
+                <button id="copy-email" type="button" aria-label="Copy email address" title="Copy email address">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="9"/><path d="M3.5 10.5H1.5V1.5H10.5V3.5"/></svg>
+                </button>
+                <span role="status" id="copy-message"></span>
+            </div>
             <a href="https://github.com/brngg" rel="noreferrer" target="_blank">GitHub</a>
             <a href="assets/resume/Brandon_C_Resume.pdf" rel="noreferrer" target="_blank">Resume</a>
             <a href="https://www.linkedin.com/in/brandonchengg/" rel="noreferrer" target="_blank">LinkedIn</a>
         </nav>
-    </div>
+    </footer>
+
+    <dialog id="preview-dialog" aria-labelledby="preview-title">
+        <div class="preview-toolbar">
+            <h2 id="preview-title"></h2>
+            <form method="dialog"><button autofocus>Close ×</button></form>
+        </div>
+        <div id="preview-content"></div>
+    </dialog>
 </body>
 </html>

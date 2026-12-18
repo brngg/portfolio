@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405" role="img" aria-labelledby="title desc">
+  <title id="title">Chat and speech in a 30-second replay</title>
+  <desc id="desc">In the golden_hype_peak test session, a 3.1-second speech segment starts at zero. Of 42 chat messages, 18 arrive from 8 to 13 seconds. The reaction peaks at 12 seconds.</desc>
+  <style>
+    text { font: 21px "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #111; }
+    .heading { font-size: 30px; letter-spacing: -1px; }
+    .mono { font: 17px Menlo, Consolas, monospace; fill: #545454; }
+    .blue { fill: #0000ff; }
+  </style>
+  <rect width="720" height="405" fill="white"/>
+  <text x="32" y="48" class="heading">Reaction timeline</text>
+  <text x="688" y="46" class="mono blue" text-anchor="end">DEMO REPLAY / 30 S</text>
+  <path d="M32 72H688M32 279H688" stroke="#d8d8d8"/>
+  <!-- golden_hype_peak, zero at x=148 and 18 pixels per second. -->
+  <path d="M148 101V228M238 101V228M328 101V228M418 101V228M508 101V228M598 101V228M688 101V228" stroke="#dedede" stroke-dasharray="3 4"/>
+  <path d="M148 130H688M148 198H688" stroke="#d8d8d8"/>
+  <text x="32" y="137">Speech</text>
+  <rect x="148" y="114" width="55.8" height="32" fill="#111"/>
+  <text x="32" y="205">Chat spike</text>
+  <rect x="292" y="182" width="90" height="32" fill="#0000ff"/>
+  <path d="M364 183V117" fill="none" stroke="#0000ff" stroke-width="2"/>
+  <circle cx="364" cy="117" r="5" fill="#0000ff"/>
+  <text x="380" y="123" class="mono blue">PEAK 00:12</text>
+  <text x="399" y="205" class="blue">18 of 42 messages</text>
+  <g text-anchor="middle">
+    <text x="148" y="251" class="mono">0s</text>
+    <text x="238" y="251" class="mono">5s</text>
+    <text x="328" y="251" class="mono">10s</text>
+    <text x="418" y="251" class="mono">15s</text>
+    <text x="508" y="251" class="mono">20s</text>
+    <text x="598" y="251" class="mono">25s</text>
+    <text x="688" y="251" class="mono">30s</text>
+  </g>
+  <text x="32" y="325" class="mono">00:00</text>
+  <text x="148" y="325">“That boss phase was perfectly timed.”</text>
+  <text x="32" y="370" class="mono blue">00:10</text>
+  <text x="148" y="370" class="blue">“NO WAY CLUTCH”</text>
+</svg>
